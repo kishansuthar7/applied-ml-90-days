@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 # Input feature: Hours studied
 X = np.array([1, 2, 3, 4, 5], dtype=float)
@@ -91,9 +92,15 @@ def train_gradient_descent(
         # Step 5: Calculate updated MSE
         updated_predictions = predict(X, weight, bias)
 
-        mse = calculate_mse(y, updated_predictions)
+        with np.errstate(over="ignore", invalid="ignore"):
+
+           mse = calculate_mse(y, updated_predictions)
 
         loss_history.append(mse)
+
+        # Stop if training becomes unstable
+        if not np.isfinite(mse):
+           break
 
     return weight, bias, loss_history
 
@@ -137,3 +144,120 @@ new_prediction = predict(
 )
 
 print("\nPredicted score for 6 study hours:", new_prediction[0])
+
+# ==========================================
+# LEARNING RATE COMPARISON
+# ==========================================
+
+learning_rates = [0.0001, 0.001, 0.01, 0.1]
+
+print("\n========== LEARNING RATE EXPERIMENTS ==========")
+
+for lr in learning_rates:
+
+    weight, bias, history = train_gradient_descent(
+        X,
+        y,
+        learning_rate=lr,
+        epochs=3000
+    )
+
+    final_mse = history[-1]
+
+    print(f"\nLearning Rate: {lr}")
+    print(f"Learned Weight: {weight:.6f}")
+    print(f"Learned Bias: {bias:.6f}")
+
+    if np.isfinite(final_mse):
+        print(f"Final MSE: {final_mse:.10f}")
+        print("Status: Training completed")
+    else:
+        print("Final MSE: Non-finite")
+        print("Status: Diverged")
+
+
+# ==========================================
+# VISUALIZATION 01: REGRESSION LINE
+# ==========================================
+
+plt.figure(figsize=(9, 5))
+
+plt.scatter(
+    X,
+    y,
+    label="Actual Data"
+)
+
+plt.plot(
+    X,
+    final_predictions,
+    label="Predicted Regression Line"
+)
+
+plt.xlabel("Hours Studied")
+plt.ylabel("Examination Score")
+
+plt.title("Linear Regression: Actual vs Predicted")
+
+plt.legend()
+plt.grid(True)
+
+plt.show()
+
+
+# ==========================================
+# VISUALIZATION 02: ACTUAL VS PREDICTED
+# ==========================================
+
+plt.figure(figsize=(7, 5))
+
+plt.scatter(
+    y,
+    final_predictions,
+    label="Model Predictions"
+)
+
+minimum = min(y.min(), final_predictions.min())
+maximum = max(y.max(), final_predictions.max())
+
+# Ideal prediction reference line
+plt.plot(
+    [minimum, maximum],
+    [minimum, maximum],
+    linestyle="--",
+    label="Perfect Prediction"
+)
+
+plt.xlabel("Actual Values")
+plt.ylabel("Predicted Values")
+
+plt.title("Actual vs Predicted Scores")
+
+plt.legend()
+plt.grid(True)
+
+plt.show()
+
+# ==========================================
+# VISUALIZATION 03: LOSS CURVE
+# ==========================================
+
+plt.figure(figsize=(9, 5))
+
+plt.plot(
+    range(1, len(loss_history) + 1),
+    loss_history,
+    label="Training Loss"
+)
+
+plt.xlabel("Training Epochs")
+plt.ylabel("Mean Squared Error")
+
+plt.title("Gradient Descent: Loss Curve")
+
+plt.yscale("log")
+
+plt.legend()
+plt.grid(True)
+
+plt.show()
