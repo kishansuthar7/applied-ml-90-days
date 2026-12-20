@@ -1,18 +1,9 @@
-
 import numpy as np
-
 from sklearn.datasets import load_diabetes
-
-from sklearn.model_selection import (
-    KFold,
-    cross_validate
-)
-
-from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import KFold, cross_validate
 from sklearn.pipeline import make_pipeline
-
-
+from sklearn.preprocessing import StandardScaler
 
 # Load the Diabetes Regression Dataset
 
