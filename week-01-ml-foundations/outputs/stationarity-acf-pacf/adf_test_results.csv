@@ -1,0 +1,5 @@
+Series,ADF Statistic,P-value,Used Lags,Observations,Conclusion
+Original Sales,-6.207237310939799,7.975448491626328e-07,8,63,Reject H0
+First Difference,-6.818790306876619,2.0268271118282096e-09,10,60,Reject H0
+Seasonal Difference (Lag 12),-3.6940604704978606,0.004197478849071946,11,48,Reject H0
+First + Seasonal Difference,-3.1327880038004308,0.02421997799976712,11,47,Reject H0
