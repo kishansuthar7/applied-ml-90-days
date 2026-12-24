@@ -2,4 +2,9 @@ numpy
 pandas
 matplotlib
 scikit-learn
+scipy
+statsmodels
+plotly
+psycopg2-binary
 pytest
+tabulate

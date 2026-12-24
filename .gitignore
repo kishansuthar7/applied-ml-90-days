@@ -1,10 +1,31 @@
-﻿.venv/
+﻿# PYTHON ENVIRONMENTS
+.venv/
+venv/
+env/
+
+# PYTHON CACHE AND TEST ARTIFACTS
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ENVIRONMENT VARIABLES AND SECRETS
 .env
+.env.*
+!.env.example
+
+# IDE SETTINGS
 .vscode/
+.idea/
+
+# MODEL ARTIFACTS
 *.pkl
 *.joblib
+
+# LOCAL DATA
 data/raw/*
 data/processed/*
+
+# GENERATED INDIA EV WORKING OUTPUTS
+week-01-ml-foundations/outputs/india-ev-forecasting/
