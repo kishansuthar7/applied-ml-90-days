@@ -416,7 +416,7 @@ for model_name, config in model_specs.items():
                 f"Warnings captured: {len(captured_warnings)}"
             )
 
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
 
         print(
             f"Skipped {model_name}: "
@@ -539,7 +539,7 @@ for _, row in ranked_candidates.iterrows():
 
         break
 
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
 
         print(
             f"Refit skipped: {type(error).__name__}: {error}"
