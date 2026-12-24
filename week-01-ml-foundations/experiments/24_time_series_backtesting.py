@@ -594,14 +594,14 @@ def create_fold_rmse_chart(
         barmode="group",
         template="plotly_white",
         height=650,
-        margin=dict(l=80, r=50, t=100, b=80),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="center",
-            x=0.5,
-        ),
+        margin={"l": 80, "r": 50, "t": 100, "b": 80},
+        legend={
+            "orientation": "h",
+            "yanchor": "bottom",
+            "y": 1.02,
+            "xanchor": "center",
+            "x": 0.5,
+        },
     )
 
     fig.write_html(
@@ -631,7 +631,7 @@ def create_walk_forward_forecast_chart(
             y=actual_history.values,
             mode="lines+markers",
             name="Actual Sales",
-            line=dict(width=3),
+            line={"width": 3},
         )
     )
 
@@ -641,7 +641,7 @@ def create_walk_forward_forecast_chart(
             x=forecasts_df["date"],
             y=forecasts_df["upper_95_interval"],
             mode="lines",
-            line=dict(width=0),
+            line={"width": 0},
             showlegend=False,
             hoverinfo="skip",
         )
@@ -652,7 +652,7 @@ def create_walk_forward_forecast_chart(
             x=forecasts_df["date"],
             y=forecasts_df["lower_95_interval"],
             mode="lines",
-            line=dict(width=0),
+            line={"width": 0},
             fill="tonexty",
             fillcolor="rgba(99, 110, 250, 0.15)",
             name="SARIMA 95% Interval",
@@ -667,7 +667,7 @@ def create_walk_forward_forecast_chart(
             y=forecasts_df["sarima_forecast"],
             mode="lines+markers",
             name="SARIMA Forecast",
-            line=dict(width=2),
+            line={"width": 2},
         )
     )
 
@@ -678,7 +678,7 @@ def create_walk_forward_forecast_chart(
             y=forecasts_df["naive_forecast"],
             mode="lines+markers",
             name="Naive Baseline",
-            line=dict(dash="dot"),
+            line={"dash": "dot"},
         )
     )
 
@@ -689,7 +689,7 @@ def create_walk_forward_forecast_chart(
             y=forecasts_df["seasonal_naive_forecast"],
             mode="lines+markers",
             name="Seasonal Naive Baseline",
-            line=dict(dash="dash"),
+            line={"dash": "dash"},
         )
     )
 
@@ -700,14 +700,14 @@ def create_walk_forward_forecast_chart(
         template="plotly_white",
         hovermode="x unified",
         height=700,
-        margin=dict(l=80, r=50, t=110, b=80),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="center",
-            x=0.5,
-        ),
+        margin={"l": 80, "r": 50, "t": 110, "b": 80},
+        legend={
+            "orientation": "h",
+            "yanchor": "bottom",
+            "y": 1.02,
+            "xanchor": "center",
+            "x": 0.5,
+        },
     )
 
     fig.write_html(
@@ -769,7 +769,7 @@ def create_residual_boxplot(
         xaxis_title="Forecasting Model",
         yaxis_title="Actual - Forecast",
         showlegend=False,
-        margin=dict(l=80, r=50, t=100, b=100),
+        margin={"l": 80, "r": 50, "t": 100, "b": 100},
     )
 
     fig.write_html(
@@ -801,7 +801,7 @@ def main():
         -FINAL_HOLDOUT_SIZE:
     ]
 
-    backtest_data = series.iloc[
+    series.iloc[
         :-FINAL_HOLDOUT_SIZE
     ]
 
