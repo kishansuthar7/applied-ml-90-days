@@ -1,4 +1,5 @@
-﻿name: Python Tests
+﻿
+name: Python Tests
 
 on:
   push:
@@ -31,9 +32,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Compile experiment scripts
+      - name: Compile Week 01 experiment scripts
         run: |
           python -m compileall -q week-01-ml-foundations/experiments
+
+      - name: Compile Week 02 Linear Algebra scripts
+        run: |
+          python -m compileall -q week-02-mathematics-for-ml/01-linear-algebra
 
       - name: Run pytest
         run: |
