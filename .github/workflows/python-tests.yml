@@ -1,4 +1,4 @@
-name: Python Tests
+﻿name: Python Tests
 
 on:
   push:
@@ -46,6 +46,10 @@ jobs:
       - name: Compile Week 02 Probability and Statistics scripts
         run: |
           python -m compileall -q week-02-mathematics-for-ml/03-probability-statistics
+
+      - name: Compile Week 03 Data Processing and SQL scripts
+        run: |
+          python -m compileall -q week-03-data-processing-and-sql
 
       - name: Run pytest
         run: |
