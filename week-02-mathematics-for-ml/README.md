@@ -1,6 +1,6 @@
-# Week 02 — Mathematical Foundations for Machine Learning
+# Week 02 â€” Mathematical Foundations for Machine Learning
 
-A practical, implementation-based study of the mathematical foundations required for Machine Learning. This week is organized into two modules: **Linear Algebra** and **Calculus & Optimization**. Each module contains ten standalone Python lessons implemented with NumPy, mathematical explanations, practical examples, numerical verification, and self-checks.
+A practical, implementation-based study of the mathematical foundations required for Machine Learning. This week is organized into three modules: **Linear Algebra**, **Calculus & Optimization**, and **Probability & Statistics**. Each module contains ten standalone Python lessons implemented with NumPy, mathematical explanations, practical examples, numerical verification, and self-checks.
 
 ## Learning Objectives
 
@@ -51,7 +51,7 @@ week-02-mathematics-for-ml/
 
 ## Module Roadmap
 
-### Part 1 — Linear Algebra
+### Part 1 â€” Linear Algebra
 
 | Lesson | Topic | Main concepts |
 |---|---|---|
@@ -68,7 +68,7 @@ week-02-mathematics-for-ml/
 
 Detailed lessons, formulas, execution instructions, and PCA results: [`01-linear-algebra/README.md`](./01-linear-algebra/README.md).
 
-### Part 2 — Calculus and Optimization
+### Part 2 â€” Calculus and Optimization
 
 | Lesson | Topic | Main concepts |
 |---|---|---|
@@ -233,3 +233,27 @@ These results belong to the included synthetic dataset and are not universal PCA
 ## Learning Philosophy
 
 This week emphasizes mathematical understanding before library shortcuts, practical NumPy implementation, numerical verification, reproducible experiments, and connections between mathematical concepts and Machine Learning. The goal is not just to execute Python code, but to understand the mathematics behind the operations used in Machine Learning.
+
+
+## Part 3 - Probability and Statistics
+
+This module contains ten practical Python lessons covering probability theory and statistical foundations for Machine Learning.
+
+| Lesson | Topic |
+|---|---|
+| 01 | Probability Fundamentals |
+| 02 | Conditional Probability and Bayes' Theorem |
+| 03 | Random Variables and Probability Distributions |
+| 04 | Bernoulli, Binomial and Poisson Distributions |
+| 05 | Normal, Uniform and Exponential Distributions |
+| 06 | Mean, Variance, Standard Deviation and Expectation |
+| 07 | Covariance, Correlation and Joint Distributions |
+| 08 | Sampling, Sampling Distributions and CLT |
+| 09 | Confidence Intervals and Statistical Estimation |
+| 10 | Hypothesis Testing and Statistical Significance |
+
+Detailed explanations and execution instructions: [Probability and Statistics README](./03-probability-statistics/README.md).
+
+Integration tests: `tests/test_probability_statistics_lessons.py`
+
+Run the complete test suite using `.\.venv\Scripts\python.exe -m pytest -q`.

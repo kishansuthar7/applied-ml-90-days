@@ -43,6 +43,10 @@ jobs:
         run: |
           python -m compileall -q week-02-mathematics-for-ml/02-calculus
 
+      - name: Compile Week 02 Probability and Statistics scripts
+        run: |
+          python -m compileall -q week-02-mathematics-for-ml/03-probability-statistics
+
       - name: Run pytest
         run: |
           python -m pytest -q
